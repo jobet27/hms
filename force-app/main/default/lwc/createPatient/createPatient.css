@@ -1,0 +1,74 @@
+:host {
+    --brand-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); /* Slightly different professional look for patient */
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.slds-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.slds-card__header {
+    background: var(--brand-gradient);
+    color: white;
+    padding: 1.5rem;
+    margin: 0;
+}
+
+.slds-card__header .slds-text-heading_small {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.slds-card__header .slds-icon-standard-contact {
+    background: white;
+}
+
+.slds-modal__header {
+    background: var(--brand-gradient);
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.slds-modal__container {
+    max-width: 60rem;
+}
+
+.slds-button_brand {
+    background: var(--brand-gradient);
+    border: none;
+    padding: 0 1.5rem;
+    height: 40px;
+    border-radius: 20px;
+    transition: transform 0.2s ease;
+}
+
+.slds-button_brand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 32, 39, 0.3);
+}
+
+.slds-form-element__label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.slds-input {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 0.75rem;
+}
+
+/* Animations */
+.slds-show {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

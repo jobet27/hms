@@ -1,0 +1,58 @@
+<template>
+    <!-- Selection Screen -->
+    <template if:false={isSelectionMade}>
+        <lightning-card title="New Contact Record" icon-name="standard:contact_list">
+            <div class="slds-p-around_large slds-text-align_center">
+                <h2 class="slds-text-heading_medium slds-m-bottom_large">Select Record Type</h2>
+                
+                <div class="slds-grid slds-wrap slds-grid_align-center slds-gutters">
+                    <!-- Patient Card -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <div class={patientCardClass} onclick={handleTypeSelect} data-value="Patient">
+                            <div class="card-icon">
+                                <lightning-icon icon-name="standard:client" size="large"></lightning-icon>
+                            </div>
+                            <h3 class="slds-text-heading_small slds-m-top_small">Patient</h3>
+                            <p class="slds-text-body_small slds-m-top_x-small">Register a new patient and record medical history.</p>
+                        </div>
+                    </div>
+
+                    <!-- Medical Staff Card -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <div class={medicalCardClass} onclick={handleTypeSelect} data-value="Medical">
+                            <div class="card-icon">
+                                <lightning-icon icon-name="standard:contact" size="large"></lightning-icon>
+                            </div>
+                            <h3 class="slds-text-heading_small slds-m-top_small">Medical Staff</h3>
+                            <p class="slds-text-body_small slds-m-top_x-small">Onboard healthcare professionals and staff.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-m-top_xx-large">
+                    <button class="custom-proceed-btn" onclick={handleProceed} disabled={isProceedDisabled}>
+                        Continue to Form
+                    </button>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- Component Rendering -->
+    <template if:true={isSelectionMade}>
+        <div class="form-container">
+            <div class="slds-m-bottom_medium">
+                <lightning-button-icon icon-name="utility:back" variant="border-filled" onclick={handleBack} alternative-text="Change Record Type" title="Back to Selection"></lightning-button-icon>
+                <span class="slds-m-left_small slds-text-title_caps">Creating {selectedType} Record</span>
+            </div>
+            
+            <template if:true={isPatient}>
+                <c-create-patient></c-create-patient>
+            </template>
+            
+            <template if:true={isMedical}>
+                <c-create-medical-staff></c-create-medical-staff>
+            </template>
+        </div>
+    </template>
+</template>

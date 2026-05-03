@@ -1,0 +1,160 @@
+<template>
+    <lightning-card title="Create Medical Staff" icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+            <!-- Progress Indicator -->
+            <lightning-progress-indicator current-step={currentStep} type="path" variant="base" class="slds-m-bottom_large">
+                <lightning-progress-step label="Personal Info" value="1"></lightning-progress-step>
+                <lightning-progress-step label="Professional Details" value="2"></lightning-progress-step>
+                <lightning-progress-step label="Work & Availability" value="3"></lightning-progress-step>
+            </lightning-progress-indicator>
+
+            <!-- Step 1: Personal Info -->
+            <div class={step1Class} data-step="1">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="First Name" data-field="FirstName" value={formData.FirstName} onchange={handleInputChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Last Name" data-field="LastName" value={formData.LastName} onchange={handleInputChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="email" label="Email" data-field="Email" value={formData.Email} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="tel" label="Phone" data-field="Phone" value={formData.Phone} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="date" label="Birthdate" data-field="Birthdate" value={formData.Birthdate} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Gender" data-field="GenderIdentity" value={formData.GenderIdentity} onchange={handleInputChange}></lightning-input>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Professional Details -->
+            <div class={step2Class} data-step="2">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Staff ID" data-field="Staff_ID__c" value={formData.Staff_ID__c} onchange={handleInputChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Title" data-field="Title" value={formData.Title} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Specialization" name="Specialization__c" value={formData.Specialization__c} options={specOptions} onchange={handleInputChange} required></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Hospital Department" name="Hospital_Department__c" value={formData.Hospital_Department__c} options={deptOptions} onchange={handleInputChange} required></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="License Number" data-field="License_Number__c" value={formData.License_Number__c} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Years of Experience" data-field="Years_of_Experience__c" value={formData.Years_of_Experience__c} onchange={handleInputChange}></lightning-input>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Work & Availability -->
+            <div class={step3Class} data-step="3">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Shift Timing" name="Shift_Timing__c" value={formData.Shift_Timing__c} options={shiftOptions} onchange={handleInputChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Available Days" data-field="Available_Days__c" value={formData.Available_Days__c} onchange={handleInputChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-textarea label="Biography" data-field="Biography__c" value={formData.Biography__c} onchange={handleInputChange}></lightning-textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="slds-m-top_medium slds-text-align_right">
+                <template if:false={isStep1}>
+                    <lightning-button label="Previous" onclick={handlePrev} class="slds-m-right_small"></lightning-button>
+                </template>
+                <template if:true={isStep3}>
+                    <lightning-button label="Review & Submit" variant="brand" onclick={handleReview}></lightning-button>
+                </template>
+                <template if:false={isStep3}>
+                    <lightning-button label="Next" variant="brand" onclick={handleNext}></lightning-button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCloseModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium">Review Staff Details</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <!-- Section: Personal -->
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <h3 class="slds-text-heading_small slds-border_bottom slds-p-bottom_x-small">Personal Information</h3>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Name:</strong> {formData.FirstName} {formData.LastName}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Email:</strong> {formData.Email}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Phone:</strong> {formData.Phone}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Birthdate:</strong> {formData.Birthdate}
+                            </div>
+
+                            <!-- Section: Professional -->
+                            <div class="slds-col slds-size_1-of-1 slds-m-top_medium slds-m-bottom_small">
+                                <h3 class="slds-text-heading_small slds-border_bottom slds-p-bottom_x-small">Professional Details</h3>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Staff ID:</strong> {formData.Staff_ID__c}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Specialization:</strong> {formData.Specialization__c}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Department:</strong> {formData.Hospital_Department__c}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>License:</strong> {formData.License_Number__c}
+                            </div>
+
+                            <!-- Section: Work -->
+                            <div class="slds-col slds-size_1-of-1 slds-m-top_medium slds-m-bottom_small">
+                                <h3 class="slds-text-heading_small slds-border_bottom slds-p-bottom_x-small">Work & Availability</h3>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Shift:</strong> {formData.Shift_Timing__c}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <strong>Availability:</strong> {formData.Available_Days__c}
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Confirm & Create" variant="brand" onclick={handleSubmit}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <name>Pediatrics Queue</name>
+    <queueMembers>
+        <roles>
+        <role>Hospital_Pediatrics_Head</role>
+        <role>Hospital_Pediatrics_Senior</role>
+        <role>Hospital_Pediatrics_Junior</role>
+        </roles>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

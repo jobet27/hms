@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medical_Staff</fullName>
+    <active>true</active>
+    <description>Record type for Doctors, Nurses, and Lab Technicians.</description>
+    <label>Medical Staff</label>
+    <picklistValues>
+        <picklist>Hospital_Department__c</picklist>
+        <values><fullName>General Medicine</fullName><default>false</default></values>
+        <values><fullName>Pediatrics</fullName><default>false</default></values>
+        <values><fullName>Cardiology</fullName><default>false</default></values>
+        <values><fullName>Laboratory</fullName><default>false</default></values>
+        <values><fullName>Pharmacy</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Specialization__c</picklist>
+        <values><fullName>General Medicine</fullName><default>false</default></values>
+        <values><fullName>Pediatrics</fullName><default>false</default></values>
+        <values><fullName>Cardiology</fullName><default>false</default></values>
+        <values><fullName>Pathology</fullName><default>false</default></values>
+        <values><fullName>Pharmacology</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Shift_Timing__c</picklist>
+        <values><fullName>Morning</fullName><default>true</default></values>
+        <values><fullName>Afternoon</fullName><default>false</default></values>
+        <values><fullName>Night</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Qualification__c</picklist>
+        <values><fullName>MD</fullName><default>false</default></values>
+        <values><fullName>MBBS</fullName><default>false</default></values>
+        <values><fullName>RN</fullName><default>false</default></values>
+        <values><fullName>PhD</fullName><default>false</default></values>
+        <values><fullName>BPharm</fullName><default>false</default></values>
+        <values><fullName>DDS</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Contract_Type__c</picklist>
+        <values><fullName>Full-Time</fullName><default>true</default></values>
+        <values><fullName>Part-Time</fullName><default>false</default></values>
+        <values><fullName>Consultant</fullName><default>false</default></values>
+        <values><fullName>Contract</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Available_Days__c</picklist>
+        <values><fullName>Monday</fullName><default>false</default></values>
+        <values><fullName>Tuesday</fullName><default>false</default></values>
+        <values><fullName>Wednesday</fullName><default>false</default></values>
+        <values><fullName>Thursday</fullName><default>false</default></values>
+        <values><fullName>Friday</fullName><default>false</default></values>
+        <values><fullName>Saturday</fullName><default>false</default></values>
+        <values><fullName>Sunday</fullName><default>false</default></values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Languages_Spoken__c</picklist>
+        <values><fullName>English</fullName><default>true</default></values>
+        <values><fullName>Tagalog</fullName><default>false</default></values>
+        <values><fullName>Spanish</fullName><default>false</default></values>
+        <values><fullName>French</fullName><default>false</default></values>
+        <values><fullName>Chinese</fullName><default>false</default></values>
+        <values><fullName>Hindi</fullName><default>false</default></values>
+    </picklistValues>
+</RecordType>

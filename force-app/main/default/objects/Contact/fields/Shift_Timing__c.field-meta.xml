@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shift_Timing__c</fullName>
+    <externalId>false</externalId>
+    <label>Shift Timing</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Morning</fullName>
+                <default>false</default>
+                <label>Morning</label>
+            </value>
+            <value>
+                <fullName>Afternoon</fullName>
+                <default>false</default>
+                <label>Afternoon</label>
+            </value>
+            <value>
+                <fullName>Night</fullName>
+                <default>false</default>
+                <label>Night</label>
+            </value>
+            <value>
+                <fullName>On-Call</fullName>
+                <default>false</default>
+                <label>On-Call</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
